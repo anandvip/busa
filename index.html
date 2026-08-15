@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="The Hayabusa Dossier — the lineage of the Suzuki GSX1300R traced back through the speed war, the GSX-R weight religion, a Cold War defection, a 36cc bicycle engine, and a Hamamatsu loom works.">
+<title>The Hayabusa Dossier — Lineage of a Falcon</title>
+
+<!--
+================================================================================
+  THE HAYABUSA DOSSIER — LINEAGE OF A FALCON
+================================================================================
+
+  1. DATE CREATED ............ 2026-08-15
+
+  2. TOOL / MODEL ............ Claude Opus 5 (Anthropic), via claude.ai
+
+  3. PROMPT USED .............
+     "I want to build a dossier for Suzuki Hayabusa from before it came into
+      existence — that journey which is less known by the beings, the bikers.
+      Let's see how it looks and works. Of course the retention drill remains
+      unchanged. Footers say my name and the person it's built for, Pradeep
+      Goel (Goyal) — biker engine enthusiast enjoying the moment's essence and
+      flowing through everything that comes his way, exploring the possibilities
+      of touching the core of the experience in expressing inner being.
+
+      Scope: full lineage 1909 to 2021, weighted heavily to pre-1999.
+      Imagery: no photographs. Where an image of the Hayabusa is relevant, draw
+      it in SVG and make it interactable — revealing details in layers, and
+      showing where in the content that information lives, taking the reader/
+      rider there instantly on tap or click.
+      Retention drill: spec-guessing before reveal, recall questions after each
+      era, a timeline scramble, and an end-of-page final exam with score."
+
+     Standing instruction applied to every page:
+     single-file plain HTML/CSS/JS, no CDN, no build step, offline-capable,
+     header comment block with date + tool + prompt, plus a companion README.md.
+
+  4. README .................. see README.md in this repository
+
+--------------------------------------------------------------------------------
+  DESIGN NOTES
+--------------------------------------------------------------------------------
+  The page is set as a wind-tunnel test sheet rather than a magazine feature.
+  Smoke-flow cyan on tunnel black; a single falcon-copper accent reserved for
+  the things that actually moved — records, ruptures, decisions.
+
+  SIGNATURE ELEMENT: the schematic side-profile is drawn entirely in SVG paths
+  with three switchable layers (Skin / Airflow / Powertrain) and eight hotspots.
+  Each hotspot opens a detail card and offers a jump straight to the era where
+  that component's story is told. The exhaust hotspot deliberately jumps to
+  1961 — the Degner defection — because that is literally where the science in
+  a Suzuki exhaust came from.
+
+  ACCURACY: figures and claims are sourced from Suzuki's own digital archive,
+  Wikipedia, Cycle World (Dec 2007), MCN, and Audrain Auto Museum. Anything
+  contested is marked with a [contested] tag in the text rather than smoothed
+  over. Quotes are paraphrased, not reproduced.
+
+  NO EXTERNAL DEPENDENCIES. NO localStorage — drill state is in-memory only, so
+  the page behaves identically in a sandboxed viewer and on GitHub Pages.
+================================================================================
+-->
+
+<style>
+/* ── tokens ─────────────────────────────────────────────────────────────── */
+:root{
+  --tunnel:#070a10;        /* wind tunnel black          */
+  --plate:#0e131d;         /* instrument plate           */
+  --sunk:#0a0e16;          /* recessed wells             */
+  --line:#1c2536;          /* hairline rule              */
+  --paper:#e4e8f0;         /* primary text               */
+  --dim:#8792a6;           /* secondary text             */
+  --mute:#5b6478;          /* tertiary / captions        */
+  --flow:#57a9b8;          /* smoke-flow cyan            */
+  --ember:#c9622f;         /* falcon copper — reserved   */
+  --brass:#c9a227;         /* drill / instrument amber   */
+  --ok:#4e9a76;
+  --bad:#b1503f;
+
+  --ui:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  --gut:clamp(16px,4.5vw,34px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+body{
+  margin:0;background:var(--tunnel);color:var(--paper);
+  font-family:var(--ui);font-size:16px;line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  background-image:
+    repeating-linear-gradient(to bottom,rgba(87,169,184,.035) 0 1px,transparent 1px 4px);
+}
+:focus-visible{outline:2px solid var(--flow);outline-offset:3px;border-radius:2px}
+
+/* ── scroll spine ───────────────────────────────────────────────────────── */
+#spine{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--flow),var(--ember));transition:width .1s linear}
+
+/* ── layout ─────────────────────────────────────────────────────────────── */
+.wrap{max-width:840px;margin:0 auto;padding:0 var(--gut)}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:none}
+
+/* ── type roles ─────────────────────────────────────────────────────────── */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+h1{font-size:clamp(30px,8.5vw,58px);line-height:1.02;letter-spacing:-.02em;
+  font-weight:700;margin:0 0 14px}
+h2{font-size:clamp(21px,5.2vw,30px);line-height:1.15;letter-spacing:-.01em;
+  font-weight:600;margin:0 0 6px}
+h3{font-size:14px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+  color:var(--dim);margin:30px 0 10px}
+p{font-family:var(--serif);font-size:17px;line-height:1.68;margin:0 0 16px;color:#d3d9e4}
+.lede{font-size:19px;color:var(--paper)}
+strong{color:#fff;font-weight:600}
+em.term{font-style:normal;color:var(--flow);border-bottom:1px dotted rgba(87,169,184,.5)}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--brass);border:1px solid rgba(201,162,39,.4);border-radius:2px;
+  padding:1px 5px;white-space:nowrap;vertical-align:2px}
+a{color:var(--flow)}
+
+/* ── era header ─────────────────────────────────────────────────────────── */
+.era{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.era .yr{font-family:var(--mono);font-size:clamp(26px,7vw,40px);font-weight:400;
+  color:var(--ember);letter-spacing:-.02em;line-height:1}
+.era .of{font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mute);margin-left:auto}
+
+/* ── hero ───────────────────────────────────────────────────────────────── */
+.hero{padding:clamp(38px,11vw,84px) 0 42px}
+.kanji{font-size:clamp(64px,20vw,132px);line-height:.85;color:transparent;
+  -webkit-text-stroke:1px rgba(87,169,184,.55);text-stroke:1px rgba(87,169,184,.55);
+  font-weight:700;margin:0 0 6px;user-select:none}
+.hero .sub{font-family:var(--mono);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--dim);margin:0 0 26px;max-width:38ch;line-height:1.9}
+.rule{height:1px;background:linear-gradient(90deg,var(--ember),transparent);margin:26px 0}
+
+/* ── the instrument (SVG) ───────────────────────────────────────────────── */
+.instr{background:var(--sunk);border:1px solid var(--line);border-radius:4px;
+  padding:12px;margin:26px 0}
+.layers{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.layers button{flex:1 1 auto;min-width:88px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;padding:9px 6px;cursor:pointer;
+  background:var(--plate);color:var(--dim);border:1px solid var(--line);border-radius:2px;
+  transition:background .15s,color .15s,border-color .15s}
+.layers button[aria-pressed="true"]{background:rgba(87,169,184,.14);color:var(--flow);
+  border-color:rgba(87,169,184,.5)}
+.stage{width:100%;height:auto;display:block;touch-action:manipulation}
+.hint{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--mute);text-align:center;margin:8px 0 2px}
+
+.hot{cursor:pointer}
+.hot circle.ring{fill:rgba(201,98,47,.14);stroke:var(--ember);stroke-width:1.2}
+.hot circle.core{fill:var(--ember)}
+.hot:hover circle.ring,.hot:focus-visible circle.ring{fill:rgba(201,98,47,.34)}
+.hot.on circle.ring{fill:rgba(201,98,47,.4);stroke-width:2}
+.pulse{animation:pulse 2.6s ease-out infinite;transform-origin:center}
+@keyframes pulse{0%{opacity:.85;r:9}70%{opacity:0;r:19}100%{opacity:0;r:19}}
+.flowline{fill:none;stroke:var(--flow);stroke-width:1.1;opacity:.75;
+  stroke-dasharray:7 9;animation:drift 1.5s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-32}}
+
+/* ── detail card under the instrument ───────────────────────────────────── */
+.detail{margin-top:10px;background:var(--plate);border:1px solid var(--line);
+  border-left:2px solid var(--ember);border-radius:3px;padding:14px 15px;min-height:104px}
+.detail .cap{font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ember);margin:0 0 6px}
+.detail h4{font-size:16px;margin:0 0 6px;font-weight:600}
+.detail p{font-size:14.5px;font-family:var(--ui);color:var(--dim);line-height:1.6;margin:0 0 10px}
+.jump{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--flow);background:none;
+  border:1px solid rgba(87,169,184,.4);border-radius:2px;padding:7px 11px;cursor:pointer;
+  text-decoration:none}
+.jump:hover{background:rgba(87,169,184,.12)}
+
+/* ── data plate ─────────────────────────────────────────────────────────── */
+.plate{border:1px solid var(--line);border-radius:3px;background:var(--plate);
+  margin:22px 0;overflow:hidden}
+.plate .row{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;
+  border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.plate .row:last-child{border-bottom:none}
+.plate .k{color:var(--mute);letter-spacing:.08em;text-transform:uppercase;font-size:10px;
+  align-self:center}
+.plate .v{color:var(--paper);text-align:right}
+
+/* ── drills ─────────────────────────────────────────────────────────────── */
+.drill{border:1px solid rgba(201,162,39,.32);border-radius:3px;background:rgba(201,162,39,.045);
+  padding:16px;margin:26px 0}
+.drill .lbl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--brass);margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.drill .lbl::before{content:"";width:16px;height:1px;background:var(--brass)}
+.drill .q{font-family:var(--ui);font-size:15.5px;line-height:1.55;margin:0 0 12px;color:var(--paper)}
+.opts{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.opt{text-align:left;font-family:var(--ui);font-size:14.5px;line-height:1.45;color:var(--dim);
+  background:var(--plate);border:1px solid var(--line);border-radius:3px;padding:11px 13px;
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.opt:hover{border-color:var(--mute);color:var(--paper)}
+.opt.right{border-color:var(--ok);color:#dff0e7;background:rgba(78,154,118,.12)}
+.opt.wrong{border-color:var(--bad);color:#f2ded9;background:rgba(177,80,63,.12)}
+.opt:disabled{cursor:default}
+.verdict{font-family:var(--ui);font-size:14px;line-height:1.6;color:var(--dim);
+  border-top:1px dashed var(--line);padding-top:10px;margin-top:4px;display:none}
+.verdict.show{display:block}
+.verdict b{color:var(--paper)}
+
+/* spec guess */
+.guess{display:flex;flex-direction:column;gap:12px}
+.guess .readout{font-family:var(--mono);font-size:clamp(28px,9vw,44px);color:var(--brass);
+  text-align:center;letter-spacing:-.02em;line-height:1}
+.guess .readout small{display:block;font-size:10px;letter-spacing:.2em;color:var(--mute);
+  text-transform:uppercase;margin-top:6px}
+input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;
+  height:26px;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;
+  border-radius:50%;background:var(--brass);margin-top:-9px;border:3px solid var(--tunnel)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;
+  background:var(--brass);border:3px solid var(--tunnel)}
+.btn{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:11px 16px;border-radius:2px;cursor:pointer;background:var(--plate);
+  color:var(--paper);border:1px solid var(--mute);transition:background .15s}
+.btn:hover{background:#171e2c}
+.btn.primary{border-color:var(--ember);color:#f0cdb9;background:rgba(201,98,47,.12)}
+.btn.primary:hover{background:rgba(201,98,47,.22)}
+
+/* scramble */
+.scr{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.scr .item{display:flex;align-items:center;gap:10px;background:var(--plate);
+  border:1px solid var(--line);border-radius:3px;padding:9px 10px}
+.scr .item.fixed{border-color:var(--ok);background:rgba(78,154,118,.1)}
+.scr .txt{flex:1;font-size:14px;line-height:1.4;color:var(--paper)}
+.scr .mv{display:flex;flex-direction:column;gap:2px}
+.scr .mv button{width:30px;height:20px;line-height:1;font-size:11px;color:var(--dim);
+  background:var(--sunk);border:1px solid var(--line);border-radius:2px;cursor:pointer}
+.scr .mv button:hover{color:var(--paper);border-color:var(--mute)}
+
+/* exam */
+.score{font-family:var(--mono);text-align:center;padding:20px;border:1px solid var(--line);
+  border-radius:3px;background:var(--plate);margin-top:18px}
+.score .n{font-size:46px;color:var(--brass);line-height:1}
+.score .m{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:40px 0 60px;margin-top:20px}
+footer .fkanji{font-size:34px;color:rgba(87,169,184,.3);margin-bottom:16px}
+footer p{font-family:var(--ui);font-size:13.5px;line-height:1.75;color:var(--mute);margin:0 0 12px}
+footer .names{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);line-height:2.1}
+footer .names b{color:var(--paper);font-weight:500}
+.src{font-family:var(--mono);font-size:10.5px;color:var(--mute);line-height:1.9;margin-top:22px}
+
+@media(max-width:520px){
+  p{font-size:16.5px}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="spine" aria-hidden="true"></div>
+
+<div class="wrap">
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <p class="eyebrow">Dossier · Lineage file · 1909 → 2021</p>
+  <div class="kanji" aria-hidden="true">隼</div>
+  <h1>The Falcon Was<br>Never the Plan.</h1>
+  <p class="sub">Suzuki GSX1300R · the ninety years of machinery,<br>failure and theft that had to happen first</p>
+
+  <p class="lede">Every Hayabusa story starts in 1999. That is the wrong end of it. The bike that took 312 km/h did not arrive from a marketing meeting — it arrived at the end of a chain that runs back through a wind tunnel, a weight obsession, a rotary-engine disaster, a Cold War defection, a 36cc engine bolted to a bicycle, and a man in Hamamatsu who made looms for silk weavers.</p>
+
+  <p>Here is the part the riders mostly do not carry: <strong>the top-speed record was a by-product.</strong> The designer of the shape said afterwards that early in the project the displacement was pencilled at 900 to 1,100cc, and that the fastest-production-motorcycle title came out the far end of chasing handling, safety and power — it was never the brief. <span class="tag">less known</span></p>
+
+  <div class="rule"></div>
+</header>
+
+<!-- ══ THE INSTRUMENT ════════════════════════════════════════════════════ -->
+<section id="instrument" style="border-top:none;padding-top:0">
+  <p class="eyebrow">Fig. 01 — Sectional study, GSX1300R</p>
+  <h2>Read the machine, then read the century</h2>
+  <p style="font-size:16px;color:var(--dim);font-family:var(--ui)">Switch layers. Tap any copper node. Each one opens what that component actually is — and jumps you to the year its story lives in.</p>
+
+  <div class="instr">
+    <div class="layers" role="group" aria-label="Diagram layers">
+      <button data-layer="skin" aria-pressed="true">Skin</button>
+      <button data-layer="air"  aria-pressed="false">Airflow</button>
+      <button data-layer="power" aria-pressed="false">Powertrain</button>
+    </div>
+
+    <svg class="stage" viewBox="0 0 800 340" role="img" aria-label="Schematic side profile of a Suzuki Hayabusa with tappable component nodes">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="#141c29" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="340" fill="url(#grid)"/>
+      <line x1="0" y1="302" x2="800" y2="302" stroke="#1c2536" stroke-width="1"/>
+
+      <!-- AIRFLOW LAYER -->
+      <g id="L-air" style="display:none">
+        <path class="flowline" d="M20 120 C160 104 300 96 430 104 C560 112 660 96 786 68"/>
+        <path class="flowline" d="M20 150 C150 138 290 130 420 138 C556 146 664 132 786 108" style="animation-delay:.2s"/>
+        <path class="flowline" d="M20 186 C140 180 280 182 400 190 C530 199 650 196 786 182" style="animation-delay:.4s"/>
+        <path class="flowline" d="M20 236 C150 244 300 250 440 250 C580 250 680 244 786 236" style="animation-delay:.6s"/>
+        <path class="flowline" d="M660 100 C700 92 720 112 706 132 C694 150 668 146 660 130" style="opacity:.5"/>
+        <text x="24" y="112" font-family="ui-monospace,monospace" font-size="9" fill="#57a9b8" letter-spacing="2">LAMINAR</text>
+        <text x="676" y="164" font-family="ui-monospace,monospace" font-size="9" fill="#57a9b8" letter-spacing="2">WAKE</text>
+      </g>
+
+      <!-- SKIN / BODY -->
+      <g id="L-skin">
+        <circle cx="176" cy="250" r="50" fill="none" stroke="#33405a" stroke-width="2"/>
+        <circle cx="176" cy="250" r="19" fill="none" stroke="#232e42" stroke-width="1.5"/>
+        <circle cx="622" cy="250" r="50" fill="none" stroke="#33405a" stroke-width="2"/>
+        <circle cx="622" cy="250" r="19" fill="none" stroke="#232e42" stroke-width="1.5"/>
+        <path d="M176 202 L206 152" stroke="#33405a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M622 250 L470 240" stroke="#33405a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M124 214 C118 186 132 160 166 148 C196 138 214 128 232 114
+                 C250 100 274 94 298 100 L360 116 C384 122 404 126 428 126
+                 L500 126 C528 126 548 120 566 110 L604 90
+                 C626 78 652 82 664 96 C676 110 674 126 664 138 L636 148"
+              fill="rgba(87,169,184,.05)" stroke="#7d8ba4" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M636 148 C608 158 578 164 550 170 L478 184 C448 190 418 198 392 208
+                 L346 222 C318 230 290 232 266 228 L206 218 C176 212 146 210 124 214"
+              fill="rgba(87,169,184,.05)" stroke="#7d8ba4" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M232 114 C258 120 286 128 310 140 L360 164" fill="none" stroke="#46536e" stroke-width="1.4"/>
+        <path d="M360 164 C420 158 470 150 508 138" fill="none" stroke="#46536e" stroke-width="1.4"/>
+        <path d="M124 214 C126 200 134 188 148 180" fill="none" stroke="#46536e" stroke-width="1.4"/>
+        <path d="M566 110 C588 116 612 122 640 124" fill="none" stroke="#46536e" stroke-width="1.4"/>
+        <text x="556" y="146" font-family="serif" font-size="21" fill="rgba(201,98,47,.75)">隼</text>
+      </g>
+
+      <!-- POWERTRAIN -->
+      <g id="L-power" style="display:none">
+        <rect x="286" y="176" width="118" height="62" rx="4" fill="rgba(201,98,47,.09)" stroke="#8a6a55" stroke-width="1.6"/>
+        <path d="M298 176 L298 156 M320 176 L320 156 M342 176 L342 156 M364 176 L364 156"
+              stroke="#8a6a55" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="330" cy="222" r="13" fill="none" stroke="#8a6a55" stroke-width="1.6"/>
+        <circle cx="330" cy="222" r="3" fill="#8a6a55"/>
+        <path d="M343 222 L604 244" stroke="#5c6a86" stroke-width="1.4" stroke-dasharray="4 4"/>
+        <path d="M286 214 C258 220 236 230 224 244 C214 256 218 266 236 268 L286 268
+                 C312 268 330 262 340 252" fill="none" stroke="#8a6a55" stroke-width="2.4" stroke-linecap="round"/>
+        <text x="292" y="168" font-family="ui-monospace,monospace" font-size="8" fill="#a17a5f" letter-spacing="1.5">DOHC 16V · 1299cc</text>
+        <rect x="452" y="130" width="30" height="18" rx="2" fill="rgba(201,162,39,.14)" stroke="#8d7a3a" stroke-width="1.2"/>
+        <text x="452" y="126" font-family="ui-monospace,monospace" font-size="8" fill="#a3903f" letter-spacing="1.5">ECU</text>
+      </g>
+
+      <!-- HOTSPOTS -->
+      <g id="hotspots"></g>
+    </svg>
+
+    <p class="hint">Tap a node · 8 components · each jumps to its era</p>
+
+    <div class="detail" id="detail" aria-live="polite">
+      <p class="cap">Awaiting selection</p>
+      <h4>Eight nodes, eight doors</h4>
+      <p>The nose, the tail hump and the kanji sit on the Skin layer. The intake and wake sit on Airflow. The engine, exhaust, frame and speed limiter sit on Powertrain. Switch layers to find them all.</p>
+    </div>
+  </div>
+
+  <!-- DRILL: spec guess -->
+  <div class="drill">
+    <p class="lbl">Drill · Guess before the reveal</p>
+    <p class="q">The 1999 Hayabusa's tested top speed. Set the dial before you scroll — this number is the one everybody thinks they know.</p>
+    <div class="guess">
+      <div class="readout" id="g1out">280 <small>km/h — your call</small></div>
+      <input type="range" id="g1" min="240" max="360" step="1" value="280" aria-label="Guess the top speed in km per hour">
+      <button class="btn primary" id="g1btn">Commit the guess</button>
+      <div class="verdict" id="g1v"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 1909 ══════════════════════════════════════════════════════════════ -->
+<section id="y1909">
+  <div class="era"><span class="yr">1909</span><h2>Looms, not engines</h2><span class="of">Era 01 / 08</span></div>
+
+  <p><strong>Michio Suzuki</strong> opened the Suzuki Loom Works in Hamamatsu to build weaving machines for the silk industry. That is the whole company for its first four decades: a precision-mechanism shop, in a port town, serving an export commodity. He patented loom improvements. He was good at making complicated linkages cheap and reliable — which is a strange and exact description of what Suzuki would later be famous for.</p>
+
+  <p>In the 1930s he tried to diversify into small cars and got as far as a prototype. The war reassigned the factory to military supply and the car died. Then the thing that actually forced the pivot: <strong>the post-war collapse of the silk market.</strong> A loom company in a country that had stopped buying looms.</p>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 01</p>
+    <p class="q">What killed the loom business and forced Suzuki toward engines?</p>
+    <div class="opts" data-q="q1" data-a="2">
+      <button class="opt">Allied bombing destroyed the Hamamatsu factory outright</button>
+      <button class="opt">A patent dispute with a rival loom maker</button>
+      <button class="opt">The post-war collapse of the silk market</button>
+    </div>
+    <div class="verdict"><b>Correct — the silk market.</b> Hold this shape, because it repeats: Suzuki changes direction only when the existing business becomes untenable. Not vision. Pressure.</div>
+  </div>
+</section>
+
+<!-- ══ 1952 ══════════════════════════════════════════════════════════════ -->
+<section id="y1952">
+  <div class="era"><span class="yr">1952</span><h2>36cc, bolted to a bicycle</h2><span class="of">Era 02 / 08</span></div>
+
+  <p>The first Suzuki engine was the <em class="term">Power Free</em> — a 36cc two-stroke clipped onto a bicycle frame. Its clever part was a double-sprocket arrangement that let the rider pedal alone, pedal with assistance, or run on the engine alone. Post-war Japan needed transport that cost almost nothing, and this was that.</p>
+
+  <p>1953 brought the 60cc <em class="term">Diamond Free</em>, which won its class at the Mount Fuji Hill Climb — the first time Suzuki discovered that competition sells engines. In 1954 the company renamed itself <strong>Suzuki Motor Co., Ltd.</strong> In 1955 it produced the Suzulight, a tiny car with front-wheel drive and rack-and-pinion steering, both years ahead of the Japanese norm.</p>
+
+  <p>Notice the gap. From a 36cc bicycle motor to a 1299cc machine doing 312 km/h is a factor of thirty-six in displacement and an entire change of species — and it took forty-seven years.</p>
+
+  <div class="plate">
+    <div class="row"><span class="k">1952 Power Free</span><span class="v">36cc · two-stroke · ~1 hp</span></div>
+    <div class="row"><span class="k">1953 Diamond Free</span><span class="v">60cc · Mt. Fuji class win</span></div>
+    <div class="row"><span class="k">1999 Hayabusa</span><span class="v">1299cc · ~173 hp</span></div>
+    <div class="row"><span class="k">Displacement ratio</span><span class="v">36 : 1 over 47 years</span></div>
+  </div>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 02</p>
+    <p class="q">What made the Power Free's transmission unusual for a clip-on bicycle engine?</p>
+    <div class="opts" data-q="q2" data-a="1">
+      <button class="opt">It used a rotary disc valve, unheard of in 1952</button>
+      <button class="opt">A double sprocket let the rider pedal, pedal-assist, or run on engine alone</button>
+      <button class="opt">It could be detached and used as a water pump</button>
+    </div>
+    <div class="verdict"><b>Right — the double sprocket.</b> Three modes from one drivetrain. A loom company solving a linkage problem, exactly as you would expect.</div>
+  </div>
+</section>
+
+<!-- ══ 1961 — THE CROWN JEWEL ════════════════════════════════════════════ -->
+<section id="y1961">
+  <div class="era"><span class="yr">1961</span><h2>The science was stolen</h2><span class="of">Era 03 / 08</span></div>
+
+  <p class="lede">This is the piece almost no rider carries, and it is the single most important event in the lineage.</p>
+
+  <p>In East Germany, MZ's engineer <strong>Walter Kaaden</strong> had done something nobody else had. He combined three ideas at once — the tuned <em class="term">expansion chamber</em>, the <em class="term">rotary disc valve</em>, and the <em class="term">boost port</em> — and made a 125cc two-stroke produce roughly 200 horsepower per litre. Naturally aspirated. In 1961. It was beating four-strokes with several times its budget.</p>
+
+  <p>Kaaden knew about pressure waves because he had worked on the V-1 program at Peenemünde during the war. An expansion chamber is acoustics: you shape the exhaust so a returning pressure wave stuffs escaping mixture back into the cylinder at exactly the right instant. Rocket-era wave physics, applied to a motorcycle silencer. <span class="tag">less known</span></p>
+
+  <p>MZ's lead rider was <strong>Ernst Degner</strong>, and Degner was leading the 125 world championship. He was also being watched by the Stasi, kept poor by the state, and made to leave his family at home whenever he raced abroad. Suzuki's team manager first approached him in June 1961 at the Isle of Man, where both teams happened to share a hotel. In September, at the Swedish Grand Prix at Kristianstad, <strong>Degner defected</strong> — his family smuggled west separately — and he did not go empty-handed. He took Kaaden's two-stroke knowledge with him.</p>
+
+  <p>By November he was in Japan working with Suzuki's engineers. <strong>In 1962 he won the 50cc world championship on a Suzuki</strong> — the company's first world title, and its first Isle of Man TT win. MZ never won another. Kaaden's science, transferred in a single defection, became the foundation of Japanese two-stroke dominance for the next two decades.</p>
+
+  <p>Suzuki's speed culture — the institutional belief that it could out-engineer larger rivals — was purchased in 1961 with someone else's work. Every fast Suzuki since sits on that. <span class="tag">contested</span> Historians disagree about how much Degner physically carried versus how much he knew; nobody serious disputes that the transfer happened.</p>
+
+  <div class="plate">
+    <div class="row"><span class="k">Kaaden's three-part trick</span><span class="v">expansion chamber + disc valve + boost port</span></div>
+    <div class="row"><span class="k">MZ 125 output</span><span class="v">≈200 hp per litre, 1961</span></div>
+    <div class="row"><span class="k">Defection</span><span class="v">Swedish GP, Sept 1961</span></div>
+    <div class="row"><span class="k">Payoff</span><span class="v">Suzuki's first world title, 50cc, 1962</span></div>
+    <div class="row"><span class="k">Footnote</span><span class="v">Suzuka's Turn 8 is named Degner Curve</span></div>
+  </div>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 03</p>
+    <p class="q">Where did Walter Kaaden learn the pressure-wave physics behind the expansion chamber?</p>
+    <div class="opts" data-q="q3" data-a="0">
+      <button class="opt">Wartime rocket work at Peenemünde</button>
+      <button class="opt">A doctorate in acoustics at Dresden</button>
+      <button class="opt">Reverse-engineering captured British aero engines</button>
+    </div>
+    <div class="verdict"><b>Peenemünde.</b> The V-1 program. Remember the shape of this fact: <em>the exhaust on a fast Suzuki is applied rocket acoustics, acquired by defection.</em> That single sentence carries the whole era.</div>
+  </div>
+</section>
+
+<!-- ══ 1971 ══════════════════════════════════════════════════════════════ -->
+<section id="y1971">
+  <div class="era"><span class="yr">1971</span><h2>Water buffalo, rotary disaster, Katana</h2><span class="of">Era 04 / 08</span></div>
+
+  <p>The <strong>GT750</strong> arrived in 1971 — a water-cooled two-stroke triple, nicknamed the Water Buffalo in America and the Kettle in Britain. Big, smooth, heavy, and proof that Suzuki would put liquid cooling on a road bike before its rivals would.</p>
+
+  <p>Then the near-fatal one. The <strong>RE5</strong> of 1974 used a Wankel rotary engine. It was complex, thirsty, expensive to build, and it landed straight into an oil crisis. It sold badly enough to damage the company seriously. The lesson Suzuki took was not "avoid risk" — it was <strong>take risk in the shape, not in the fundamentals.</strong></p>
+
+  <p>You can watch that lesson being applied in 1980 at Cologne, when Suzuki showed the <strong>GSX1100S Katana</strong>, styled by Hans Muth's Target Design. It looked like nothing else on a showroom floor, and it argued that a wind-aware silhouette could be the product itself. The engineering underneath was conventional. The shape did the selling.</p>
+
+  <p>Hold that pattern. Nineteen years later, Suzuki does it again — a radical, argued-over silhouette wrapped around a deliberately conventional four-cylinder. The Katana is the Hayabusa's design rehearsal.</p>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 04</p>
+    <p class="q">What is the through-line from the RE5 failure to the Katana to the Hayabusa?</p>
+    <div class="opts" data-q="q4" data-a="1">
+      <button class="opt">Suzuki stopped taking engineering risks entirely</button>
+      <button class="opt">Risk moved into the silhouette; the mechanicals stayed conventional</button>
+      <button class="opt">Suzuki outsourced all styling to European studios permanently</button>
+    </div>
+    <div class="verdict"><b>Risk moved into the shape.</b> RE5 = radical engine, conventional look, near-catastrophe. Katana = conventional engine, radical look, success. Hayabusa runs the Katana play at 1299cc.</div>
+  </div>
+</section>
+
+<!-- ══ 1985 ══════════════════════════════════════════════════════════════ -->
+<section id="y1985">
+  <div class="era"><span class="yr">1985</span><h2>The weight religion</h2><span class="of">Era 05 / 08</span></div>
+
+  <p>The <strong>GSX-R750</strong> is where Suzuki stopped being a company that made fast engines and became a company that made fast <em>motorcycles</em>. An aluminium double-cradle frame when everyone else used steel. Oil cooling instead of a radiator. A dry weight around 176 kg, when rivals in the class were carrying 20 to 30 kg more.</p>
+
+  <p>It created the race-replica genre outright — the idea that the machine in the showroom should be the machine from the grid, with lights added. Every subsequent Suzuki superbike inherits two commitments from it: <strong>aluminium beam frames</strong> and <strong>a refusal to carry mass.</strong></p>
+
+  <p>The Hayabusa is not a light motorcycle. But it is dramatically lighter than it looks, and it steers far better than a 1299cc missile has any right to. That is the GSX-R inheritance doing its work under the bodywork.</p>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 05</p>
+    <p class="q">Which two GSX-R750 commitments carry straight through to the Hayabusa?</p>
+    <div class="opts" data-q="q5" data-a="2">
+      <button class="opt">Two-stroke power delivery and disc valves</button>
+      <button class="opt">Rotary engines and oil cooling</button>
+      <button class="opt">Aluminium beam frames and a refusal to carry mass</button>
+    </div>
+    <div class="verdict"><b>Aluminium and mass discipline.</b> The Hayabusa's aluminium twin-spar frame is a direct descendant. Tap the frame node on the diagram's Powertrain layer to come back here anytime.</div>
+  </div>
+</section>
+
+<!-- ══ 1990 ══════════════════════════════════════════════════════════════ -->
+<section id="y1990">
+  <div class="era"><span class="yr">1990</span><h2>The war for the number</h2><span class="of">Era 06 / 08</span></div>
+
+  <p>Kawasaki's <strong>ZZ-R1100</strong> took the fastest-production-motorcycle title in 1990 and held it for years at roughly 280 km/h. In 1996 Honda answered with the <strong>CBR1100XX Super Blackbird</strong>, named for the SR-71 reconnaissance aircraft, and took the crown back.</p>
+
+  <p>The technology that decided this fight was <em class="term">ram air</em> — ducting high-pressure air from the front of the fairing straight into a sealed airbox, so the engine effectively gains boost as speed rises. The faster you go, the harder it breathes. Suzuki's version was branded SRAD. This is why the intake ducts on the diagram's Airflow layer matter more than they look: at 300 km/h they are doing real thermodynamic work.</p>
+
+  <p>The market for these bikes was specific and mostly German: unrestricted autobahn, riders who genuinely used the top of the dial. Suzuki's own German importer had significant influence on the final development of what came next; American input was comparatively minor.</p>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 06</p>
+    <p class="q">Why is ram air more than a marketing badge at very high speed?</p>
+    <div class="opts" data-q="q6" data-a="0">
+      <button class="opt">Forward speed pressurises the sealed airbox, so the engine effectively gains boost</button>
+      <button class="opt">It cools the cylinder head, allowing higher compression</button>
+      <button class="opt">It reduces frontal drag by venting air through the frame</button>
+    </div>
+    <div class="verdict"><b>Pressurised airbox.</b> Speed feeds power feeds speed. It is the closest thing to free forced induction, and it is why the top-speed war was fought partly with duct geometry.</div>
+  </div>
+</section>
+
+<!-- ══ 1999 ══════════════════════════════════════════════════════════════ -->
+<section id="y1999">
+  <div class="era"><span class="yr">1999</span><h2>Falcon, samurai, grotesque</h2><span class="of">Era 07 / 08</span></div>
+
+  <p>The <strong>GSX1300R Hayabusa</strong> arrived and was immediately the fastest production motorcycle on earth, tested at between 303 and 312 km/h depending on who ran the clock.</p>
+
+  <h3>The name is a threat</h3>
+  <p>Hayabusa is the Japanese for <strong>peregrine falcon</strong>, the fastest animal alive, which dives at roughly 320 km/h. It is also a bird that preys on blackbirds. Honda's machine was the Super Blackbird. The name was chosen with full knowledge of that, and every rider who repeats the story is repeating a piece of deliberate marketing warfare that happened to be true.</p>
+
+  <h3>The shape is not styling</h3>
+  <p>The bodywork was developed in the wind tunnel first, and the argument about whether it was beautiful was simply the cost of that. The designer, <strong>Koji Yoshiura</strong>, has said since that the intent was a somewhat grotesque design meant to land a strong first impact and become Suzuki's face — a shape that would not date, because it never looked contemporary in the first place. <span class="tag">less known</span> Suzuki's own archive describes the motif as <strong>samurai upper-body armour and helmet</strong>, not simply a bird — protection wrapped around a rider, shaped to keep the head low.</p>
+
+  <p>Yoshiura also confirmed the point from the top of this page: the fastest-production-bike title was an outcome, not a target. Early on, the project was sized at 900 to 1,100cc. The record fell out of pursuing handling, acceleration, safety and originality together.</p>
+
+  <p>Insiders were genuinely worried the shape would be rejected. When the finished clay was shown to the head of marketing, he reportedly had no reaction at all — the same stunned silence the bike got at its show debut.</p>
+
+  <div class="plate">
+    <div class="row"><span class="k">Engine</span><span class="v">1299cc inline-four, DOHC 16v, liquid-cooled</span></div>
+    <div class="row"><span class="k">Claimed output</span><span class="v">≈173 hp</span></div>
+    <div class="row"><span class="k">Tested top speed</span><span class="v">303–312 km/h (188–194 mph)</span></div>
+    <div class="row"><span class="k">Frame</span><span class="v">Aluminium twin-spar — GSX-R inheritance</span></div>
+    <div class="row"><span class="k">Induction</span><span class="v">Ram air, fuel injected</span></div>
+    <div class="row"><span class="k">Drag coefficient</span><span class="v">0.27 widely quoted <span class="tag">contested</span></span></div>
+  </div>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 07</p>
+    <p class="q">According to its own designer, what was the Hayabusa project's relationship to the top-speed record?</p>
+    <div class="opts" data-q="q7" data-a="2">
+      <button class="opt">The record was the founding brief from day one</button>
+      <button class="opt">Suzuki only pursued it after seeing Honda's Blackbird numbers</button>
+      <button class="opt">It was a by-product; early sizing was 900–1,100cc</button>
+    </div>
+    <div class="verdict"><b>A by-product.</b> This is the fact that separates someone who has read about the bike from someone who has only heard about it. Say it out loud once: <em>they were not chasing the number.</em></div>
+  </div>
+</section>
+
+<!-- ══ 2000 ══════════════════════════════════════════════════════════════ -->
+<section id="y2000">
+  <div class="era"><span class="yr">2000</span><h2>The record nobody is allowed to break</h2><span class="of">Era 08 / 08</span></div>
+
+  <p>The Hayabusa was fast enough to frighten regulators. European authorities were openly discussing a backlash — possibly an import ban on machines of this performance. Rather than have a limit imposed, the Japanese and European manufacturers reached an informal understanding among themselves: <strong>from late 2000, top speed would be electronically capped</strong>, at a figure reported as 186 mph, or somewhere between 299 and 303 km/h depending on how the conversion was rounded.</p>
+
+  <p>The consequence is peculiar and permanent. The 1999–2000 Hayabusa is the last unrestricted machine of the war, and no factory production motorcycle since has been permitted to exceed it. <strong>The record was closed by agreement, not beaten by engineering.</strong> That is why the first-generation bike carries the weight it does — it is not merely old and fast, it is the final entry in a category that was deliberately shut.</p>
+
+  <p>The 2008 second generation went to 1340cc and around 194 hp, with Yoshiura restyling it after touring American bike nights and studying the custom Hayabusa scene — and, by his account, the physiques of the owners, which is where the muscular ridges and bulges came from. The 2021 third generation trades peak power for Euro5 compliance and a full IMU-based electronics suite: less top-end claim, far more control.</p>
+
+  <div class="drill">
+    <p class="lbl">Recall · Era 08</p>
+    <p class="q">Why has no production motorcycle officially beaten the 1999 Hayabusa?</p>
+    <div class="opts" data-q="q8" data-a="1">
+      <button class="opt">No manufacturer has managed the required power-to-drag figure</button>
+      <button class="opt">Manufacturers agreed to cap top speed to avoid regulatory action</button>
+      <button class="opt">International racing bodies banned the record category</button>
+    </div>
+    <div class="verdict"><b>An agreement, not an engineering wall.</b> Note the shape of the story again: <em>Suzuki changes direction under pressure.</em> Era 01 was the silk market. Era 08 is Brussels.</div>
+  </div>
+</section>
+
+<!-- ══ SCRAMBLE ══════════════════════════════════════════════════════════ -->
+<section id="scramble">
+  <p class="eyebrow">Drill · Sequence</p>
+  <h2>Put the lineage back in order</h2>
+  <p style="font-family:var(--ui);font-size:15.5px;color:var(--dim)">Eight events, shuffled. Move them until the chain runs oldest to newest, then check.</p>
+
+  <div class="drill">
+    <p class="lbl">Timeline scramble</p>
+    <div class="scr" id="scr"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn primary" id="scrCheck">Check the order</button>
+      <button class="btn" id="scrReset">Shuffle again</button>
+    </div>
+    <div class="verdict" id="scrV"></div>
+  </div>
+</section>
+
+<!-- ══ EXAM ══════════════════════════════════════════════════════════════ -->
+<section id="exam">
+  <p class="eyebrow">Final drill</p>
+  <h2>The dossier examination</h2>
+  <p style="font-family:var(--ui);font-size:15.5px;color:var(--dim)">Eight questions across the whole lineage. Answer them all, then score.</p>
+
+  <div id="examBox"></div>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn primary" id="examScore">Score the paper</button>
+    <button class="btn" id="examReset">Clear and retake</button>
+  </div>
+  <div class="score" id="scoreBox" style="display:none">
+    <div class="n" id="scoreN">0/8</div>
+    <div class="m" id="scoreM">—</div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="fkanji" aria-hidden="true">隼</div>
+  <p>A falcon does not accelerate. It stops resisting, and the air does the rest. The whole dossier is really about that one distinction — every era above is somebody deciding what to stop resisting.</p>
+  <div class="names">
+    Compiled by <b>Vipul Anand</b><br>
+    Built for <b>Pradeep Goel (Goyal)</b>
+  </div>
+  <p style="margin-top:14px;max-width:56ch">Biker, engine enthusiast — enjoying the moment's essence and flowing through everything that comes his way, exploring the possibilities of touching the core of the experience in expressing inner being.</p>
+
+  <div class="src">
+    Sources · Suzuki Global digital archive · Wikipedia (Suzuki GSX1300R; Ernst Degner) ·
+    Cycle World, December 2007 · Motorcycle News, Degner retrospective ·
+    Audrain Auto Museum collection notes · bikesales.com.au buyer's guide.<br>
+    Items marked [contested] carry genuine disagreement between sources and are flagged rather than smoothed.
+  </div>
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+"use strict";
+
+/* ── scroll spine ──────────────────────────────────────────────────────── */
+var spine = document.getElementById('spine');
+function onScroll(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  spine.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ── the instrument: hotspots ──────────────────────────────────────────── */
+var NODES = [
+  { id:'nose',  x:128, y:196, layer:'skin',
+    cap:'Bodywork · leading edge',
+    title:'The reverse-slant nose',
+    body:'A beak, not a wedge. The headlight slopes backwards so the leading edge can start managing air before it reaches the rider. It was called ugly on arrival and the designer intended it to be — the aim was a shape that made an impact and then refused to date.',
+    to:'y1999', toLabel:'1999 · Falcon, samurai, grotesque' },
+
+  { id:'hump',  x:648, y:112, layer:'skin',
+    cap:'Bodywork · trailing edge',
+    title:'The tail hump',
+    body:'Behind the rider the air has to close cleanly or it drags the whole machine backwards. The hump exists to shrink that wake. Switch to Airflow and you can see the vortex it is fighting.',
+    to:'y1999', toLabel:'1999 · shaped in the tunnel' },
+
+  { id:'kanji', x:566, y:140, layer:'skin',
+    cap:'Badge · 隼',
+    title:'The name as a weapon',
+    body:'Hayabusa is the peregrine falcon — fastest animal on earth, dives near 320 km/h, and hunts blackbirds. Honda called its rival the Super Blackbird. The badge is a statement of intent about a specific competitor.',
+    to:'y1999', toLabel:'1999 · why the falcon' },
+
+  { id:'flank', x:404, y:170, layer:'skin',
+    cap:'Bodywork · flanks',
+    title:'The ridges and bulges',
+    body:'On the first generation these are pure tunnel output. On the 2008 bike they were redrawn deliberately to read as flexed muscle, after the designer toured American bike nights and studied the custom scene and its owners.',
+    to:'y2000', toLabel:'2008 · the second generation' },
+
+  { id:'ram',   x:158, y:170, layer:'air',
+    cap:'Induction · ram air',
+    title:'The intake ducts',
+    body:'Forward motion pressurises a sealed airbox, so the engine breathes harder the faster it goes. This is the technology the entire 1990s top-speed war was actually fought with. Duct geometry decided the crown.',
+    to:'y1990', toLabel:'1990 · the war for the number' },
+
+  { id:'wake',  x:706, y:126, layer:'air',
+    cap:'Aerodynamics · wake',
+    title:'The low-pressure wake',
+    body:'Past about 250 km/h the dominant resistance is not friction along the skin, it is the vacuum being dragged behind the machine. Everything from the hump backwards is an argument with this vortex.',
+    to:'y1999', toLabel:'1999 · tunnel before engine' },
+
+  { id:'engine', x:330, y:206, layer:'power',
+    cap:'Powertrain · 1299cc',
+    title:'A deliberately conventional four',
+    body:'Inline-four, DOHC, sixteen valves, liquid-cooled, fuel injected. Nothing exotic, and that is the point — the Katana lesson from 1980. Put the risk in the shape, keep the mechanicals sane.',
+    to:'y1971', toLabel:'1980 · the Katana rehearsal' },
+
+  { id:'pipe',  x:240, y:250, layer:'power',
+    cap:'Exhaust · provenance',
+    title:'Where the science came from',
+    body:'A tuned exhaust returns a pressure wave that stuffs escaping mixture back into the cylinder. Walter Kaaden worked that out from wartime rocket acoustics. It reached Suzuki in 1961 when his rider defected and brought the knowledge with him.',
+    to:'y1961', toLabel:'1961 · the science was stolen' },
+
+  { id:'frame', x:300, y:150, layer:'power',
+    cap:'Chassis · aluminium',
+    title:'The twin-spar frame',
+    body:'Aluminium beams wrapping the engine, carrying the steering head as directly as possible. This inheritance starts with the 1985 GSX-R750 and its refusal to carry mass.',
+    to:'y1985', toLabel:'1985 · the weight religion' },
+
+  { id:'ecu',   x:467, y:139, layer:'power',
+    cap:'Electronics · the cap',
+    title:'The speed limiter',
+    body:'From late 2000 the manufacturers agreed among themselves to hold production motorcycles to roughly 299 km/h, ahead of European regulators doing it for them. This box is why the 1999 bike still holds the number.',
+    to:'y2000', toLabel:'2000 · the closed record' }
+];
+
+var SVGNS = 'http://www.w3.org/2000/svg';
+var hostG = document.getElementById('hotspots');
+var detail = document.getElementById('detail');
+var currentLayer = 'skin';
+
+NODES.forEach(function(n){
+  var g = document.createElementNS(SVGNS,'g');
+  g.setAttribute('class','hot');
+  g.setAttribute('tabindex','0');
+  g.setAttribute('role','button');
+  g.setAttribute('aria-label', n.title);
+  g.dataset.id = n.id;
+  g.dataset.layer = n.layer;
+
+  var pulse = document.createElementNS(SVGNS,'circle');
+  pulse.setAttribute('cx',n.x); pulse.setAttribute('cy',n.y); pulse.setAttribute('r',9);
+  pulse.setAttribute('fill','none'); pulse.setAttribute('stroke','#c9622f');
+  pulse.setAttribute('stroke-width','1'); pulse.setAttribute('class','pulse');
+
+  var ring = document.createElementNS(SVGNS,'circle');
+  ring.setAttribute('cx',n.x); ring.setAttribute('cy',n.y); ring.setAttribute('r',11);
+  ring.setAttribute('class','ring');
+
+  var core = document.createElementNS(SVGNS,'circle');
+  core.setAttribute('cx',n.x); core.setAttribute('cy',n.y); core.setAttribute('r',3.2);
+  core.setAttribute('class','core');
+
+  g.appendChild(pulse); g.appendChild(ring); g.appendChild(core);
+  g.addEventListener('click', function(){ select(n.id); });
+  g.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(n.id); }
+  });
+  hostG.appendChild(g);
+});
+
+function select(id){
+  var n = NODES.filter(function(x){ return x.id === id; })[0];
+  if(!n) return;
+  Array.prototype.forEach.call(hostG.children, function(g){
+    g.classList.toggle('on', g.dataset.id === id);
+  });
+  detail.innerHTML = '';
+  var cap = document.createElement('p'); cap.className = 'cap'; cap.textContent = n.cap;
+  var h = document.createElement('h4'); h.textContent = n.title;
+  var p = document.createElement('p'); p.textContent = n.body;
+  var b = document.createElement('button'); b.className = 'jump';
+  b.textContent = '↓ ' + n.toLabel;
+  b.addEventListener('click', function(){
+    var t = document.getElementById(n.to);
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  detail.appendChild(cap); detail.appendChild(h); detail.appendChild(p); detail.appendChild(b);
+}
+
+function setLayer(name){
+  currentLayer = name;
+  document.getElementById('L-skin').style.display  = (name === 'skin')  ? '' : 'none';
+  document.getElementById('L-air').style.display   = (name === 'air')   ? '' : 'none';
+  document.getElementById('L-power').style.display = (name === 'power') ? '' : 'none';
+  Array.prototype.forEach.call(hostG.children, function(g){
+    g.style.display = (g.dataset.layer === name) ? '' : 'none';
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.layers button'), function(b){
+    b.setAttribute('aria-pressed', String(b.dataset.layer === name));
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll('.layers button'), function(b){
+  b.addEventListener('click', function(){ setLayer(b.dataset.layer); });
+});
+setLayer('skin');
+
+/* ── spec guess ────────────────────────────────────────────────────────── */
+var g1 = document.getElementById('g1'), g1out = document.getElementById('g1out');
+g1.addEventListener('input', function(){
+  g1out.innerHTML = g1.value + ' <small>km/h — your call</small>';
+});
+document.getElementById('g1btn').addEventListener('click', function(){
+  var v = parseInt(g1.value,10), actual = 312, d = Math.abs(v - actual);
+  var line;
+  if(d <= 8)       line = '<b>Close enough to be dangerous.</b> ';
+  else if(d <= 25) line = '<b>Reasonable, but short of the truth.</b> ';
+  else             line = '<b>Off by ' + d + ' km/h.</b> ';
+  var vv = document.getElementById('g1v');
+  vv.innerHTML = line + 'The tested figure was <b>303 to 312 km/h</b> (188–194 mph) depending on the test. ' +
+    'Hold the top number: <b>312</b>. It matters because from late 2000 onward nobody was allowed to publish a higher one.';
+  vv.classList.add('show');
+  this.disabled = true; g1.disabled = true;
+});
+
+/* ── recall drills ─────────────────────────────────────────────────────── */
+Array.prototype.forEach.call(document.querySelectorAll('.opts'), function(box){
+  var answer = parseInt(box.dataset.a,10);
+  var opts = box.querySelectorAll('.opt');
+  var verdict = box.parentElement.querySelector('.verdict');
+  Array.prototype.forEach.call(opts, function(btn, i){
+    btn.addEventListener('click', function(){
+      Array.prototype.forEach.call(opts, function(o,j){
+        o.disabled = true;
+        if(j === answer) o.classList.add('right');
+      });
+      if(i !== answer){
+        btn.classList.add('wrong');
+        verdict.innerHTML = '<b>Not this one — look at the highlighted answer.</b> ' +
+          verdict.innerHTML.replace(/^<b>[^<]*<\/b>\s*/, '');
+      }
+      verdict.classList.add('show');
+    });
+  });
+});
+
+/* ── timeline scramble ─────────────────────────────────────────────────── */
+var TIMELINE = [
+  {y:1909, t:'Suzuki Loom Works opens in Hamamatsu'},
+  {y:1952, t:'Power Free — a 36cc engine on a bicycle'},
+  {y:1961, t:'Degner defects, carrying Kaaden\u2019s two-stroke science'},
+  {y:1974, t:'RE5 rotary very nearly breaks the company'},
+  {y:1980, t:'Katana proves a radical silhouette can be the product'},
+  {y:1985, t:'GSX-R750 makes light weight a religion'},
+  {y:1996, t:'Honda\u2019s Super Blackbird takes the speed crown'},
+  {y:1999, t:'Hayabusa arrives at 312 km/h'}
+];
+var order = [];
+var scr = document.getElementById('scr');
+
+function shuffle(){
+  order = TIMELINE.slice();
+  for(var i = order.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+  }
+  // guarantee it isn't accidentally already solved
+  if(isSolved()) { var a = order[0]; order[0] = order[order.length-1]; order[order.length-1] = a; }
+  renderScr();
+  var v = document.getElementById('scrV'); v.classList.remove('show'); v.innerHTML = '';
+}
+function isSolved(){
+  for(var i = 1; i < order.length; i++){ if(order[i].y < order[i-1].y) return false; }
+  return true;
+}
+function renderScr(){
+  scr.innerHTML = '';
+  order.forEach(function(item, i){
+    var row = document.createElement('div'); row.className = 'item';
+    var mv = document.createElement('div'); mv.className = 'mv';
+    var up = document.createElement('button'); up.textContent = '▲'; up.setAttribute('aria-label','Move earlier');
+    var dn = document.createElement('button'); dn.textContent = '▼'; dn.setAttribute('aria-label','Move later');
+    up.disabled = (i === 0); dn.disabled = (i === order.length - 1);
+    up.addEventListener('click', function(){ swap(i, i-1); });
+    dn.addEventListener('click', function(){ swap(i, i+1); });
+    mv.appendChild(up); mv.appendChild(dn);
+    var txt = document.createElement('div'); txt.className = 'txt'; txt.textContent = item.t;
+    row.appendChild(mv); row.appendChild(txt);
+    scr.appendChild(row);
+  });
+}
+function swap(a,b){
+  var t = order[a]; order[a] = order[b]; order[b] = t;
+  renderScr();
+}
+document.getElementById('scrReset').addEventListener('click', shuffle);
+document.getElementById('scrCheck').addEventListener('click', function(){
+  var rows = scr.querySelectorAll('.item'), wrong = 0;
+  order.forEach(function(item,i){
+    var correct = (item.y === TIMELINE[i].y);
+    rows[i].classList.toggle('fixed', correct);
+    if(!correct) wrong++;
+  });
+  var v = document.getElementById('scrV');
+  if(wrong === 0){
+    v.innerHTML = '<b>Chain intact.</b> Loom works → bicycle engine → stolen science → rotary disaster → radical silhouette → weight religion → rival takes the crown → falcon. Every step is a precondition for the next.';
+  } else {
+    v.innerHTML = '<b>' + wrong + ' out of place.</b> The green rows are correct. Anchor yourself on the two hinges: <b>1961</b> is where the speed knowledge enters, and <b>1980</b> is where the styling nerve enters.';
+  }
+  v.classList.add('show');
+});
+shuffle();
+
+/* ── final exam ────────────────────────────────────────────────────────── */
+var EXAM = [
+  { q:'What business was Suzuki in for its first four decades?',
+    o:['Weaving looms for the silk industry','Bicycle frames','Marine outboard engines'], a:0 },
+  { q:'The 1952 Power Free\u2019s double sprocket allowed the rider to…',
+    o:['Change final drive ratio on the move','Pedal alone, pedal-assist, or run on engine alone','Reverse the machine'], a:1 },
+  { q:'Which three technologies did Walter Kaaden combine at MZ?',
+    o:['Turbocharger, intercooler, fuel injection','Expansion chamber, rotary disc valve, boost port','Four valves, overhead cam, oil cooling'], a:1 },
+  { q:'What did Ernst Degner\u2019s 1961 defection deliver to Suzuki?',
+    o:['A Japanese distribution network','Two-stroke knowledge that produced its first world title in 1962','A works contract with Honda\u2019s former riders'], a:1 },
+  { q:'What lesson did Suzuki take from the RE5 rotary\u2019s failure?',
+    o:['Take the risk in the silhouette, not the fundamentals','Never build engines above 500cc','Abandon liquid cooling'], a:0 },
+  { q:'The GSX-R750 of 1985 introduced which lasting commitments?',
+    o:['Steel trellis frames and carburettors','Aluminium frames and minimal mass','Shaft drive and touring ergonomics'], a:1 },
+  { q:'Why was the machine named after the peregrine falcon?',
+    o:['It was the fastest bird and it preys on blackbirds — Honda\u2019s rival was the Super Blackbird','Suzuki\u2019s founder kept falcons','It was the codename of the wind tunnel facility'], a:0 },
+  { q:'What ended the production top-speed war?',
+    o:['A physical limit on tyre technology','An FIM ban on speed claims','An informal manufacturers\u2019 agreement to cap top speed from late 2000'], a:2 }
+];
+var examBox = document.getElementById('examBox');
+var answers = {};
+
+function renderExam(){
+  examBox.innerHTML = '';
+  answers = {};
+  EXAM.forEach(function(item, qi){
+    var d = document.createElement('div'); d.className = 'drill';
+    var l = document.createElement('p'); l.className = 'lbl'; l.textContent = 'Question ' + (qi+1) + ' of 8';
+    var q = document.createElement('p'); q.className = 'q'; q.textContent = item.q;
+    var o = document.createElement('div'); o.className = 'opts';
+    item.o.forEach(function(text, oi){
+      var b = document.createElement('button'); b.className = 'opt'; b.textContent = text;
+      b.addEventListener('click', function(){
+        answers[qi] = oi;
+        Array.prototype.forEach.call(o.children, function(c){
+          c.style.borderColor = ''; c.style.color = '';
+        });
+        b.style.borderColor = 'var(--brass)'; b.style.color = 'var(--paper)';
+      });
+      o.appendChild(b);
+    });
+    d.appendChild(l); d.appendChild(q); d.appendChild(o);
+    examBox.appendChild(d);
+  });
+  document.getElementById('scoreBox').style.display = 'none';
+}
+document.getElementById('examScore').addEventListener('click', function(){
+  var n = 0;
+  EXAM.forEach(function(item, qi){
+    var o = examBox.children[qi].querySelector('.opts');
+    Array.prototype.forEach.call(o.children, function(c, oi){
+      c.style.borderColor = ''; c.style.color = '';
+      c.classList.remove('right','wrong');
+      if(oi === item.a) c.classList.add('right');
+      if(answers[qi] === oi && oi !== item.a) c.classList.add('wrong');
+    });
+    if(answers[qi] === item.a) n++;
+  });
+  var box = document.getElementById('scoreBox');
+  box.style.display = 'block';
+  document.getElementById('scoreN').textContent = n + '/8';
+  var m;
+  if(n === 8)      m = 'Full marks — the lineage is yours';
+  else if(n >= 6)  m = 'Strong — reread the eras you missed';
+  else if(n >= 4)  m = 'Half the chain is holding — go back to 1961 and 1980';
+  else             m = 'Start again at the loom works';
+  document.getElementById('scoreM').textContent = m;
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+});
+document.getElementById('examReset').addEventListener('click', function(){
+  renderExam();
+  examBox.scrollIntoView({behavior:'smooth', block:'start'});
+});
+renderExam();
+</script>
+</body>
+</html>
